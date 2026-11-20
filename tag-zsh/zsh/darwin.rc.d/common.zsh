@@ -4,3 +4,5 @@ autoload -Uz compinit
 compinit
 
 alias sourcetree='/Applications/Sourcetree.app/Contents/Resources/stree'
+
+eval "$(fnm env --use-on-cd)"

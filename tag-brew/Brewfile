@@ -46,6 +46,9 @@ tap "hashicorp/tap"
 brew "hashicorp/tap/terraform"
 brew "hashicorp/tap/terraform-ls"
 
+# Node
+brew "fnm"
+
 # Cask
 cask "slack"
 cask "vlc"

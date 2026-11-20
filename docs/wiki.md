@@ -87,4 +87,4 @@ brew bundle dump --file=-
 Procedures for installing LSP servers.
 
 ### Pyright
-Installed via [npm](https://github.com/microsoft/pyright/blob/7f60dc7fcfb6e569a05593b4407dd073228cc782/docs/installation.md#npm-package). This means that project must specify node version (currently managed via asdf) and pyright npm package must be globally installed.
+Installed via [npm](https://github.com/microsoft/pyright/blob/7f60dc7fcfb6e569a05593b4407dd073228cc782/docs/installation.md#npm-package). This means that project must specify node version (currently managed via fnm) and pyright npm package must be globally installed.

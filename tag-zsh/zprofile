@@ -1,5 +1,7 @@
-# OS-specific drop-ins, contributed by any tag (~/.zsh/darwin.d/*.zsh, ~/.zsh/linux.d/*.zsh)
-for f in $HOME/.zsh/${(L)$(uname -s)}.d/*.zsh(N); do
+# Login-shell drop-ins, contributed by any tag or host:
+#   ~/.zsh/profile.d/*.zsh        all OSes
+#   ~/.zsh/<os>.profile.d/*.zsh   darwin / linux only
+for f in $HOME/.zsh/profile.d/*.zsh(N) $HOME/.zsh/${(L)$(uname -s)}.profile.d/*.zsh(N); do
   source $f
 done
 unset f

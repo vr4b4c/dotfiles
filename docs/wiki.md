@@ -37,24 +37,26 @@ To change the theme
 - change the color preset in the `iTerm2 > Settings > Profile > Colors > Color presets`
 - restart iTerm2
 
-## OS-specific shell config
-Environment that only applies to one OS lives in drop-in directories, sourced by `~/.zprofile` (login shells, so the env also reaches non-interactive tools):
+## Login-shell environment
+Environment (PATH, exports) lives in drop-in directories, sourced by `~/.zprofile` (login shells, so the env also reaches non-interactive tools):
 ```
-~/.zsh/darwin.d/*.zsh   # macOS
-~/.zsh/linux.d/*.zsh    # Linux
+~/.zsh/profile.d/*.zsh          # all OSes
+~/.zsh/darwin.profile.d/*.zsh   # macOS
+~/.zsh/linux.profile.d/*.zsh    # Linux
 ```
-The directory is picked by `uname -s` (lowercased). Missing directories are skipped.
+The OS directory is picked by `uname -s` (lowercased). Missing directories are skipped.
 
 Any tag can contribute a snippet; rcm merges the directory across tags, so each tool keeps its config in its own tag:
 
-To add one, create `tag-<name>/zsh/<os>.d/<name>.zsh` and run `rcup`. Files load in alphabetical order; use a numeric prefix when order matters. Host specific config still goes in `host-*/zshrc.local`.
+To add one, create `tag-<name>/zsh/profile.d/<name>.zsh` (or `zsh/<os>.profile.d/`) and run `rcup`. Files load in alphabetical order; use a numeric prefix when order matters. Host specific config still goes in `host-*/zshrc.local`.
 
 ### Per-tool interactive config
-Aliases, functions and completions go in `~/.zsh/rc.d/*.zsh` (all OSes) or `~/.zsh/<os>.rc.d/*.zsh` (one OS), sourced from `~/.zshrc` after oh-my-zsh and right before `~/.zshrc.local`, so hosts can override. These can't live in the `<os>.d` dirs: those load from `~/.zprofile`, which non-login shells (e.g. GNOME Terminal on Ubuntu) never read.
+Aliases, functions and completions go in `~/.zsh/rc.d/*.zsh` (all OSes) or `~/.zsh/<os>.rc.d/*.zsh` (one OS), sourced from `~/.zshrc` after oh-my-zsh and right before `~/.zshrc.local`, so hosts can override. These can't live in the `profile.d` dirs: those load from `~/.zprofile`, which non-login shells (e.g. GNOME Terminal on Ubuntu) never read.
 
 | Directory | Loaded from | For |
 |---|---|---|
-| `~/.zsh/<os>.d/` | `~/.zprofile` | OS-specific environment (PATH, exports) |
+| `~/.zsh/profile.d/` | `~/.zprofile` | Environment (PATH, exports), all OSes |
+| `~/.zsh/<os>.profile.d/` | `~/.zprofile` | Environment (PATH, exports), one OS |
 | `~/.zsh/rc.d/` | `~/.zshrc` | Per-tool interactive setup, all OSes |
 | `~/.zsh/<os>.rc.d/` | `~/.zshrc` | Per-tool interactive setup, one OS |
 

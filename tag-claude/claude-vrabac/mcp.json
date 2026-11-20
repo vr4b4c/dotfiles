@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "trello": {
+      "type": "http",
+      "url": "https://mcp.trello.com/v1"
+    },
+    "newrelic": {
+      "type": "http",
+      "url": "https://mcp.eu.newrelic.com/mcp/"
+    }
+  }
+}

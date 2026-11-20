@@ -9,5 +9,8 @@ claude-infinum () {
 
 claude-vrabac () {
   CLAUDE_CONFIG_DIR=~/.claude-vrabac \
-    command claude "$@"
+    OTEL_EXPORTER_OTLP_HEADERS="Authorization=Basic ${CLAUDE_VRABAC_OTEL_EXPORTER_OTLP_AUTH}" \
+    command claude \
+      --mcp-config ~/.claude-vrabac/mcp.json \
+      "$@"
 }

@@ -11,7 +11,7 @@ Secret key for encryption is stored in `1Password > Employee > Dotfiles > DOTFIL
     - `ssh.tgz.enc`
     - `secrets.enc`
 
-## Install
+## Install (MacOS)
   - Install [Brew](https://brew.sh)
   - Install "build" packages `brew install 1password-cli rcm`
   - Add 1Password CLI account `op account add`

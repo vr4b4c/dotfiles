@@ -3,5 +3,4 @@
 
 EXCLUDES="README.md script Gemfile Gemfile.lock docs"
 DOTFILES_DIRS="$HOME/dotfiles"
-# asdf vim
 TAGS="brew claude git nvim ruby terraform tmux zsh"

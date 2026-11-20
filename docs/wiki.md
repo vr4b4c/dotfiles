@@ -46,19 +46,19 @@ Environment that only applies to one OS lives in drop-in directories, sourced by
 The directory is picked by `uname -s` (lowercased). Missing directories are skipped.
 
 Any tag can contribute a snippet; rcm merges the directory across tags, so each tool keeps its config in its own tag:
-- `tag-brew/zsh/darwin.d/00-brew.zsh` – `brew shellenv` (`00-` prefix so it loads first and later snippets can use `brew`)
-- `tag-docker/zsh/darwin.d/docker.zsh` – Docker Desktop PATH and completions
-- `tag-ruby/zsh/darwin.d/bundle.zsh` – Bundler native build flags
 
 To add one, create `tag-<name>/zsh/<os>.d/<name>.zsh` and run `rcup`. Files load in alphabetical order; use a numeric prefix when order matters. Host specific config still goes in `host-*/zshrc.local`.
 
 ### Per-tool interactive config
-Aliases, functions and completions go in `~/.zsh/rc.d/*.zsh`, sourced from `~/.zshrc` (right before `~/.zshrc.local`, so hosts can override). These can't live in the `<os>.d` dirs: those load from `~/.zprofile`, which non-login shells (e.g. GNOME Terminal on Ubuntu) never read.
+Aliases, functions and completions go in `~/.zsh/rc.d/*.zsh` (all OSes) or `~/.zsh/<os>.rc.d/*.zsh` (one OS), sourced from `~/.zshrc` after oh-my-zsh and right before `~/.zshrc.local`, so hosts can override. These can't live in the `<os>.d` dirs: those load from `~/.zprofile`, which non-login shells (e.g. GNOME Terminal on Ubuntu) never read.
 
 | Directory | Loaded from | For |
 |---|---|---|
 | `~/.zsh/<os>.d/` | `~/.zprofile` | OS-specific environment (PATH, exports) |
 | `~/.zsh/rc.d/` | `~/.zshrc` | Per-tool interactive setup, all OSes |
+| `~/.zsh/<os>.rc.d/` | `~/.zshrc` | Per-tool interactive setup, one OS |
+
+Anything that has to run *before* oh-my-zsh (e.g. the powerlevel10k theme) can't use these dirs and stays inline in `zshrc` behind an `$OSTYPE` check.
 
 ## Ideas
   - Josh Medeski [dotfiles](https://github.com/joshmedeski/dotfiles)

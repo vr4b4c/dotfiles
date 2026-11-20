@@ -18,3 +18,5 @@ libffi-dev
 libgmp-dev
 rustc
 libpq-dev
+lazygit
+zsh-autosuggestions

@@ -93,3 +93,4 @@ Installed via [npm](https://github.com/microsoft/pyright/blob/7f60dc7fcfb6e569a0
 
 ### Additional software for manual installation
 - [sdkman](https://sdkman.io/)
+- [fnm](https://github.com/schniz/fnm#installation)

@@ -5,6 +5,4 @@ compinit
 
 alias sourcetree='/Applications/Sourcetree.app/Contents/Resources/stree'
 
-eval "$(fnm env --use-on-cd)"
-
 source ${HOMEBREW_PREFIX:-$(brew --prefix)}/share/zsh-autosuggestions/zsh-autosuggestions.zsh

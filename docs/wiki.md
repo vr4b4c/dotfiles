@@ -16,6 +16,8 @@ Cool looking fonts
  - Meslo LGS NF (comes with Powerlevel10k)
  - FiraCode Nerd Font Mono
 
+On Ubuntu I had to manually download and install the fonts. See if it can be automated
+
 ## Customizations
 Configuration setup is controlled via custom env variables. Custom variables are prefixed with `V_`.
 

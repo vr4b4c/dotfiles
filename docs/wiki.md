@@ -35,6 +35,21 @@ To change the theme
 - change the color preset in the `iTerm2 > Settings > Profile > Colors > Color presets`
 - restart iTerm2
 
+## OS-specific shell config
+Environment that only applies to one OS lives in drop-in directories, sourced by `~/.zprofile` (login shells, so the env also reaches non-interactive tools):
+```
+~/.zsh/darwin.d/*.zsh   # macOS
+~/.zsh/linux.d/*.zsh    # Linux
+```
+The directory is picked by `uname -s` (lowercased). Missing directories are skipped.
+
+Any tag can contribute a snippet; rcm merges the directory across tags, so each tool keeps its config in its own tag:
+- `tag-brew/zsh/darwin.d/00-brew.zsh` – `brew shellenv` (`00-` prefix so it loads first and later snippets can use `brew`)
+- `tag-docker/zsh/darwin.d/docker.zsh` – Docker Desktop PATH and completions
+- `tag-ruby/zsh/darwin.d/bundle.zsh` – Bundler native build flags
+
+To add one, create `tag-<name>/zsh/<os>.d/<name>.zsh` and run `rcup`. Files load in alphabetical order; use a numeric prefix when order matters. Host specific config still goes in `host-*/zshrc.local`.
+
 ## Ideas
   - Josh Medeski [dotfiles](https://github.com/joshmedeski/dotfiles)
     - OSX [options](https://github.com/joshmedeski/dotfiles/blob/main/install/osx.sh) looks very interesting

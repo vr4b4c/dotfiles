@@ -50,6 +50,14 @@ Any tag can contribute a snippet; rcm merges the directory across tags, so each 
 
 To add one, create `tag-<name>/zsh/<os>.d/<name>.zsh` and run `rcup`. Files load in alphabetical order; use a numeric prefix when order matters. Host specific config still goes in `host-*/zshrc.local`.
 
+### Per-tool interactive config
+Aliases, functions and completions go in `~/.zsh/rc.d/*.zsh`, sourced from `~/.zshrc` (right before `~/.zshrc.local`, so hosts can override). These can't live in the `<os>.d` dirs: those load from `~/.zprofile`, which non-login shells (e.g. GNOME Terminal on Ubuntu) never read.
+
+| Directory | Loaded from | For |
+|---|---|---|
+| `~/.zsh/<os>.d/` | `~/.zprofile` | OS-specific environment (PATH, exports) |
+| `~/.zsh/rc.d/` | `~/.zshrc` | Per-tool interactive setup, all OSes |
+
 ## Ideas
   - Josh Medeski [dotfiles](https://github.com/joshmedeski/dotfiles)
     - OSX [options](https://github.com/joshmedeski/dotfiles/blob/main/install/osx.sh) looks very interesting

@@ -130,9 +130,6 @@ export LANG=en_US.UTF-8
 # RCRC
 export RCRC=$HOME/dotfiles/rcrc
 
-# Add local bin to path (Claude Code)
-export PATH="$HOME/.local/bin:$PATH"
-
 # SSH agent
 eval `ssh-agent -s` > /dev/null
 
@@ -149,5 +146,12 @@ export HOMEBREW_BUNDLE_NO_LOCK=1
 export V_THEME=tokyo-night-storm
 
 [ -f $HOME/.secrets ] && source $HOME/.secrets
+
+# Per-tool interactive config, contributed by any tag (~/.zsh/rc.d/*.zsh)
+for f in $HOME/.zsh/rc.d/*.zsh(N); do
+  source $f
+done
+unset f
+
 [ -f $HOME/.zshrc.local ] && source $HOME/.zshrc.local
 

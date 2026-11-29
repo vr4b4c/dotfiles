@@ -22,6 +22,7 @@ brew "tmux"
 brew "neovim"
 brew "ripgrep"
 brew "tree-sitter-cli"
+brew "fd"
 
 # Lua
 brew "lua-language-server"

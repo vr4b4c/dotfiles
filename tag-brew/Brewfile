@@ -21,6 +21,7 @@ brew "tmux"
 # Neovim
 brew "neovim"
 brew "ripgrep"
+brew "tree-sitter-cli"
 
 # Lua
 brew "lua-language-server"
@@ -45,7 +46,6 @@ brew "awscli"
 tap "hashicorp/tap"
 brew "hashicorp/tap/terraform"
 brew "hashicorp/tap/terraform-ls"
-
 # Node
 brew "fnm"
 

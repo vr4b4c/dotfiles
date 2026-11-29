@@ -140,9 +140,7 @@ eval `ssh-agent -s` > /dev/null
 export EDITOR=nvim
 export BUNDLER_EDITOR=nvim
 
-# Tmux italic font fix
-export TERM=screen-256color
-
+# Theme (controls tmux and nvim)
 export V_THEME=tokyo-night-storm
 
 [ -f $HOME/.secrets ] && source $HOME/.secrets
